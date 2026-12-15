@@ -28,6 +28,8 @@ nav{padding:13px 0 20px}.sidecap,.eyebrow{font-size:11px;letter-spacing:.11em;te
 .local i{width:7px;height:7px;background:#33af7e;border-radius:50%}
 .rightpane{margin-left:var(--nav)}header{position:sticky;top:0;z-index:6;border-bottom:1px solid var(--line);background:var(--card)}
 .top,main{max-width:1392px;margin:auto;padding:0 var(--pad)}.top{height:74px}.top h2{font-size:21px;letter-spacing:-.04em}.controls{gap:6px}
+.dashboard-link.btn{flex:none;gap:6px;color:var(--brand);text-decoration:none;white-space:nowrap}
+@media(max-width:760px){.dashboard-back-label{display:none}.dashboard-link.btn{padding-inline:8px;font-size:13px}}
 .search.btn{border-radius:10px;color:var(--muted);background:var(--bg);width:clamp(240px,24vw,350px);padding:9px 11px 9px 14px;font-weight:500;margin-right:10px;gap:10px;font-size:13.5px}
 kbd{margin-left:auto;font:600 11px Jakarta,sans-serif;border:1px solid var(--line);padding:3px 6px;background:var(--card);border-radius:5px}.controls .icon{color:var(--ink)}
 main{padding-top:29px;padding-bottom:70px;overflow-wrap:anywhere;animation:fade .22s ease-out}
@@ -2098,7 +2100,9 @@ function render(top=true){
  <div class="sidecap">Persiapan UAS</div>${nav('sheet')}</nav>
  <div class="footnav">${nav('about')}<div class="local"><i></i><span id="store">${statText()}</span></div></div></aside>
  <div class="rightpane"><header><div class="top">${activeExam?'<b>'+I('timer')+' Simulasi ujian</b>':iconBtn('menu','Buka navigasi','drawer','','mob')+'<h2>'+menus[page][0]+'</h2>'}
- <div class="row controls">${activeExam?'<span id="timer"></span>':btn(I('search',18)+'<span>Cari materi...</span><kbd>Ctrl K</kbd>','search','','search','aria-label="Cari materi"')+iconBtn('bookmark','Buka bookmark','go','review/bookmarks','plain')}
+ <div class="row controls">
+ <a class="btn dashboard-link" href="./index.html" aria-label="Kembali ke Dashboard">${I('left',16)}<span><span class="dashboard-back-label">Kembali ke </span>Dashboard</span></a>
+ ${activeExam?'<span id="timer"></span>':btn(I('search',18)+'<span>Cari materi...</span><kbd>Ctrl K</kbd>','search','','search','aria-label="Cari materi"')+iconBtn('bookmark','Buka bookmark','go','review/bookmarks','plain')}
  ${iconBtn(d.dark?'sun':'moon',d.dark?'Mode terang':'Mode gelap','theme','','plain')}</div></div></header>
  <main>${volatile?'<div class="notice">Progres hanya tersimpan di tab ini. Gunakan ekspor di Pengaturan sebelum keluar.</div>':''}${body}</main></div>`
  enrich($('main'));if(top)window.scrollTo(0,0);if(page==='sheet')fitSheet();if(page==='exam'&&!activeExam)checkConfig();if(activeExam)clockTick()

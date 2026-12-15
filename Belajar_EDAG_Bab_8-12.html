@@ -49,6 +49,7 @@ svg {display:block;width:1.25rem;height:1.25rem;flex:none}
 .top-actions {display:flex;margin-left:auto;align-items:center;gap:.6rem}
 .icon-button,.search-trigger {cursor:pointer;border:1px solid var(--border);background:var(--surface);border-radius:10px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:.65rem}
 .icon-button {min-width:42px;padding:8px}
+.dashboard-link {flex:none;gap:.35rem;padding:0 .65rem;color:var(--accent-ink);text-decoration:none;font-size:.85rem;font-weight:700;white-space:nowrap}
 .search-trigger {color:var(--muted);font-size:.88rem;padding:6px 10px}
 .search-trigger kbd {background:var(--subtle);border:1px solid var(--border);border-radius:5px;padding:0 .4em;font-family:inherit;font-size:.78rem}
 .icon-button:hover,.search-trigger:hover,.button:not(:disabled):hover {background:var(--tint)}
@@ -234,12 +235,14 @@ mark {background:#fce49a;color:#18203d;padding:0 .08em;border-radius:2px}
   .scrim{position:fixed;inset:var(--header) 0 0;border:0;background:#04112883;z-index:8;cursor:pointer}
   .search-trigger kbd,.search-trigger span:not(#search-icon){display:none}
   .search-trigger{width:42px;padding:0}
+  .dashboard-back-label{display:none}
   .hero{min-height:252px;border-radius:16px;display:block}
   .hero-art{position:absolute;right:-14%;width:min(73%,340px);opacity:.23;top:20px;z-index:-1}
   .hero-art text{visibility:hidden}
   .hero-copy{padding:23px 20px}.hero-copy p{max-width:33ch}
   .page-head h1{font-size:clamp(1.85rem,7.2vw,2.8rem)}
 }
+@media(max-width:520px) {.brand-prefix{display:none}.dashboard-link{padding-inline:.45rem}}
 @media(max-width:475px) {
   .grid,.grid-2{grid-template-columns:minmax(0,1fr)}
   .brand{font-size:.89rem;gap:6px}#brand-icon{width:30px;height:32px}
@@ -255,6 +258,7 @@ mark {background:#fce49a;color:#18203d;padding:0 .08em;border-radius:2px}
   .table-card td{padding:.27rem .4rem;border-bottom:0;font-size:.89rem}
   .table-card td::before{content:attr(data-label) " · ";font-weight:720;color:var(--accent-ink)}
 }
+@media(max-width:360px) {#brand-icon{display:none}}
 @media(prefers-reduced-motion:reduce) {*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 
@@ -264,8 +268,9 @@ mark {background:#fce49a;color:#18203d;padding:0 .08em;border-radius:2px}
 <a class="skip" href="#main" id="skip">Lewati ke konten</a>
 <header class="topbar">
   <button type="button" class="icon-button mobile-only" id="menu-button" aria-controls="sidebar" aria-expanded="false" aria-label="Buka navigasi"></button>
-  <a class="brand" href="#home" aria-label="Ruang Belajar EDAG, beranda"><span id="brand-icon"></span><span>Ruang Belajar <b>EDAG</b></span></a>
+  <a class="brand" href="#home" aria-label="Ruang Belajar EDAG, beranda"><span id="brand-icon"></span><span><span class="brand-prefix">Ruang Belajar </span><b>EDAG</b></span></a>
   <div class="top-actions">
+    <a class="icon-button dashboard-link" href="./index.html" aria-label="Kembali ke Dashboard"><span aria-hidden="true">←</span><span><span class="dashboard-back-label">Kembali ke </span>Dashboard</span></a>
     <button type="button" class="search-trigger" id="search-button" aria-label="Cari materi"><span id="search-icon"></span><span>Cari materi</span><kbd>Ctrl K</kbd></button>
     <button type="button" class="icon-button" id="theme-button" aria-label="Ganti tema"></button>
   </div>
